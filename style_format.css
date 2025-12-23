@@ -1,0 +1,944 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body, html {
+    height: 100%;
+    width: 100%;
+    font-family: Arial, sans-serif;
+}
+
+button[type="submit"]:hover {
+    background-color: #5E18EA;
+    color: white;
+    cursor: pointer;
+  }
+
+
+.app-container {
+    display: grid;
+    grid-template-columns: 300px 1fr;
+    height: 100vh;
+}
+
+.sideNavBar {
+    background-color: #f2f2f2;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    overflow-y: hidden;
+    
+}
+
+.increment {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+}
+
+.increment .incre {
+    color: #5E18EA;
+    font-weight: 500;
+}
+
+.increment .ment {
+    color: #5E18EA;
+    font-weight: 800;
+}
+
+.nav-links {
+    flex-grow: 1;
+}
+
+.nav-links a {
+    display: flex;
+    align-items: center;
+    color: #6c3cd8;
+    padding: 15px;
+    font-size: 1rem;
+    text-decoration: none;
+    margin-bottom: 10px;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+    background-color: #e4cbff;
+    border-radius: 5px;
+}
+
+.nav-links i {
+    margin-right: 10px;
+}
+
+.profile1 {
+    display: flex;
+    align-items: center;
+    padding: 20px 0;
+    border-top: 1px solid #ddd;
+}
+
+.profile1 img {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    margin-right: 15px;
+    object-fit: cover;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+}
+
+.profile-info {
+    display: flex;
+    flex-direction: column;
+}
+
+.profile-info h2 {
+    margin: 0;
+    font-size: 16px;
+    color: #333;
+}
+
+.profile-info p {
+    margin: 0;
+    font-size: 14px;
+    color: #777;
+}
+
+.main-content {
+    background-color: #750CFF;
+    padding: 20px;
+    overflow-x: hidden;
+}
+
+.container {
+    width: 100%;
+    background-color: #fff;
+    border-radius: 10px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    margin: auto;
+    margin-bottom: 20px;
+    color: #000;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.2);
+}
+
+.header {
+    background-color: #5E18EA;
+    padding: 20px;
+    margin-bottom: 20px;
+    border-radius: 15px;
+    text-align: left;
+    font-size: 28px;
+    font-weight: 700;
+    color: #fff;
+}
+
+.content {
+    padding: 20px;
+}
+
+.content h2 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #750CFF;
+    margin-bottom: 20px;
+}
+
+.summary {
+    display: flex;
+    justify-content: space-around;
+    margin-bottom: 20px;
+}
+
+.summary div {
+    background-color: #fff;
+    border-radius: 10px;
+    padding: 5px;
+    text-align: center;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    height: 200px;
+    width: 200px;
+}
+
+.summary div h3 {
+    font-size: 24px;
+    font-weight: bolder;
+    color: #750CFF;
+}
+
+.summary div p {
+    font-size: 64px;
+    text-align: center;
+    font-weight: bold;
+    color: #333;
+}
+
+.todo-list {
+    padding: 20px;
+}
+
+.todo-list h3 {
+    margin-bottom: 20px;
+    color: #750CFF;
+    font-size: 24px;
+}
+
+.todo-list ul {
+    list-style: none;
+}
+
+.todo-list li {
+    display: flex;
+    color: #5E18EA;
+    align-items: center;
+    padding: 0 15px 15px 15px;
+    margin-bottom: 10px;
+    border-bottom: 1px solid #ddd;
+}
+
+.todo-list li input {
+    margin-right: 10px;
+}
+
+.todo-list input.largeCheckbox{
+    width: 40px;
+    height: 20px;
+}
+
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th, td {
+    text-align: left;
+    padding: 12px;
+    border-bottom: 1px solid #ddd;
+    
+}
+
+th {
+    color: #5E18EA;
+    border-top: 1px solid #ddd;
+}
+
+tr:hover {
+    background-color: #f5f5f5;
+}
+
+select, button {
+    padding: 5px;
+    width: 100%;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+.container_message {
+    width: 100%;
+    background-color: #fff;
+    border-radius: 10px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    margin: auto;
+    margin-bottom: 20px;
+    color: #000;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.2);
+}
+.header_message {
+    background-color: #5E18EA;
+    padding: 20px;
+    margin-bottom: 20px;
+    border-radius: 15px;
+    text-align: left;
+    font-size: 28px;
+    font-weight: 700;
+    color: #fff;
+}
+.content_message {
+    display: flex;
+    height: calc(100vh - 100px);
+}
+.left-pane {
+    width: 60%;
+    padding: 20px;
+    border-right: 2px solid #ccc;
+    display: flex;
+    flex-direction: column;
+}
+.message-section {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.message-section h2 {
+    margin-top: 0;
+    text-align: center;
+    border-bottom: 2px solid #ccc;
+    padding-bottom: 10px;
+    font-size: 24px;
+    font-weight: 500;
+    color: #750CFF;
+}
+.messages {
+    flex: 1;
+    overflow-y: auto;
+    padding: 20px 0;
+    display: flex;
+    flex-direction: column;
+}
+.message-bubble {
+    padding: 15px;
+    border-radius: 15px;
+    margin: 10px 0;
+    position: relative;
+    max-width: 80%;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    font-size: 16px;
+}
+
+.message-bubble .sender {
+    font-weight: 500;
+    margin-bottom: 5px;
+}
+
+.message-bubble.left {
+    background-color: #f0f0f0;
+    align-self: flex-start;
+    border-radius: 15px 15px 15px 0;
+    color: #333;
+}
+
+.message-bubble.right {
+    background-color: #d1e7ff;
+    align-self: flex-end;
+    border-radius: 15px 15px 0 15px;
+    color: #333;
+}
+.input-section {
+    border-top: 2px solid #ccc;
+    padding-top: 10px;
+    display: flex;
+    justify-content: center;
+}
+.input-container {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    max-width: 500px;
+}
+
+.input-container input {
+    flex: 1;
+    padding: 15px;
+    border-radius: 30px;
+    border: 1px solid #ccc;
+    margin-right: 10px;
+    font-size: 16px;
+}
+
+.input-container button {
+    padding: 10px;
+    border: none;
+    border-radius: 50%;
+    background-color: #750CFF;
+    color: #fff;
+    cursor: pointer;
+    width: 50px;
+    height: 50px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.input-container button:hover {
+    background-color: #750CFF;
+}
+.right-pane {
+    width: 40%;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+.inbox {
+    background-color: #f4f4f4;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.inbox p {
+    font-size: 12px;
+    text-indent: 125px;
+}
+
+.inbox h3 {
+    margin: 10px 0;
+    font-size: 18px;
+    text-align: center;
+    padding-bottom: 10px;
+    border-bottom: 2px solid #ccc;
+    font-weight: 500;
+    color: #750CFF;
+}
+.status-card {
+    background: linear-gradient(135deg, #fff 0%, #f0f0f0 100%);
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    padding: 30px;
+    width: 320px;
+    transition: transform 0.2s, box-shadow 0.2s;
+    margin-left: 50px;
+    margin-bottom: 20px;
+}
+
+.status-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+}
+.status-header {
+    border-bottom: 1px solid #ddd;
+    padding-bottom: 15px;
+    margin-bottom: 20px;
+}
+.status {
+    font-size: 16px;
+    color: #5d23c5;
+    margin: 0;
+    font-weight: 500;
+}
+.status-select {
+    background-color: #e1d8f1;
+    border: none;
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-weight: 500;
+    color: #5d23c5;
+    cursor: pointer;
+}
+.profile {
+    display: flex;
+    align-items: center;
+    margin-bottom: 20px;
+}
+.profile-pic {
+    width: 60px;
+    height: 60px;
+    background-color: #000;
+    border-radius: 50%;
+    margin-right: 15px;
+}
+.profile-info {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.profile-info .client-name {
+    font-size: 20px;
+    font-weight: 600;
+    margin: 0;
+    color: #333;
+}
+
+.profile-info .client-id {
+    font-size: 14px;
+    color: #777;
+    margin: 5px 0 0 0;
+}
+.details p {
+    font-size: 14px;
+    margin: 10px 0;
+    color: #555;
+}
+
+.details span {
+    font-weight: 500;
+    color: #333;
+}
+.profile1 {
+    display: flex;
+    align-items: center;
+    padding: 20px 0;
+    border-top: 1px solid #ddd;
+}
+
+.profile1 img {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    margin-right: 15px;
+    object-fit: cover;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+}
+.subject-container {
+    font-size: 1rem;
+
+}
+
+.subject-label {
+    color: #750CFF; 
+    font-weight: bold;
+}
+
+.subject-text {
+    color: #000; 
+}
+.container_ticket {
+    color: #750CFF;
+    width: 20%;
+    height: 4%;
+    text-align: center;
+    margin-left: 800px;
+    margin-top: 320px;
+    background-color: #fff;
+    border-radius: 10px;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.2);
+}
+.paul {
+    display: flex;
+    align-items: center;
+    padding: 20px 0;
+    border-top: 1px solid #ddd;
+}
+
+.employee-card {
+    background-color: #fff;
+    border-radius: 15px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    padding: 20px;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 35px;
+    align-self: center;
+}
+
+.employee-details {
+    display: flex;
+    align-items: center;
+    margin-bottom: 5px;
+}
+
+.profile-picture img {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    margin-right: 20px;
+    object-fit: cover;
+}
+
+.employee-info h2 {
+    margin: 0;
+    font-size: 22px;
+    font-weight: bold;
+}
+
+.employee-info p {
+    margin: 5px 0;
+    color: #555;
+    font-size: 13px;
+}
+
+.additional-info {
+    display: flex;
+    margin-left: 10px;
+    font-size: 14px;
+    font-weight: lighter;
+}
+
+.right-info{
+    margin-left: 150px;
+}
+.additional-info p {
+    margin: 5px 0;
+}
+
+/*ACCOUNT APPROVAL*/
+
+.employee-card1 {
+    background-color: #fff;
+    border-radius: 15px;
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+    padding: 20px;
+    width: 750px;
+    transition: transform 0.2s ease-in-out;
+    width: 100%;
+}
+
+.employee-card1:hover {
+    transform: scale(1.02);
+}
+
+.employee-header1 {
+    display: flex;
+    align-items: center;
+    
+    margin-bottom: 20px;
+}
+
+.profile-picture1 img {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.employee-info1 h2 {
+    margin-left: 15px;
+    font-size: 22px;
+    font-weight: bold;
+}
+
+
+.action-buttons1 {
+    display: flex;
+    gap: 10px;
+    justify-content: flex-end;
+    margin-left: 440px;
+    position: absolute;
+}
+
+.btn {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    color: #fff;
+    cursor: pointer;
+    font-size: 14px;
+    transition: background-color 0.3s ease-in-out;
+}
+
+.approve {
+    background-color: #5E18EA;
+}
+
+.approve:hover {
+    background-color: #45a049;
+}
+
+.deny {
+    background-color: #5E18EA;
+}
+
+.deny:hover {
+    background-color: #e53935;
+}
+
+hr {
+    border: 0;
+    border-top: 1px solid #eee;
+    margin: 20px 0;
+}
+
+.employee-details1 {
+    display: flex;
+    align-items: center;
+    margin-bottom: 5px;
+}
+
+.employee-details1 p {
+    margin: 5px 0;
+    font-size: 14px;
+}
+
+.right-info1{
+    margin-left: 150px;
+}
+
+.red-text {
+    color: red;
+}
+
+/*ADMIN SETTINGS*/
+
+.admin_settings {
+    
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 0;
+}
+
+.password-change-form {
+    background-color: #fff;
+    border-radius: 15px;
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+    padding: 20px 40px;
+    width: 100%;
+    transition: transform 0.2s ease-in-out;
+}
+
+
+
+.form-group {
+    margin-bottom: 15px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: bold;
+    color: #333;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    box-sizing: border-box;
+    transition: border-color 0.3s ease-in-out;
+}
+
+.form-group input:focus {
+    border-color: #0cf700;
+    outline: none;
+}
+
+.btn.submit {
+    width: 100%;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    background-color: #5E18EA;
+    color: #fff;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background-color 0.3s ease-in-out;
+}
+
+.btn.submit:hover {
+    background-color: #caaeff;
+    color: #5E18EA;
+    font-weight: bold;
+}
+
+.action-button .btn_change-password{
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    background-color: #5E18EA;
+    color: #fff;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background-color 0.3s ease-in-out;
+    margin-top: 20px;
+}
+
+.action-button :hover{
+    background-color: #caaeff;
+    color: #5E18EA;
+    font-weight: bold;
+}
+
+.approval{
+    display: flex;
+    margin-left: auto;
+    color: white;
+}
+.approve1{
+    margin-left: auto;
+    margin-right: 10px;
+    background-color: #5E18EA;
+    color: white;
+}
+
+.deny1{
+    margin-left: auto;
+    margin-right: 10px;
+    background-color: #5E18EA;
+    color: white;
+}
+
+:hover.approve1:hover{
+    background-color: #0cb403;
+}
+
+:hover.deny1:hover{
+    background-color: #b40303;
+}
+
+
+
+/*CHAT*/
+
+.containerchat {
+    display: flex;
+    height: 100vh;
+    box-shadow: 0 0 15px rgba(0,0,0,0.2);
+}
+
+.inbox1 {
+    width: 30%;
+    background-color: #ffffff;
+    border-right: 2px solid #5E18EA;
+    overflow-y: auto;
+    padding: 10px 0;
+    border-radius: 10px;
+    margin-right: 8px;
+}
+
+.inbox1 h2 {
+    text-align: center;
+    color: #5917de;
+    margin: 0;
+    padding: 15px 0;
+    background-color: #ffffff;
+    border-bottom: 2px solid #5E18EA;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    font-weight: bold;
+    font-size: 28px;
+}
+
+.contact {
+    display: flex;
+    align-items: center;
+    padding: 15px;
+    border-bottom: 1px solid #ccc;
+    cursor: pointer;
+    transition: background-color 0.3s, transform 0.2s;
+}
+
+.contact:hover {
+    background-color: #ddd;
+    transform: scale(1.02);
+}
+
+.avatar {
+    width: 40px;
+    height: 40px;
+    background-color: #bbb;
+    border-radius: 50%;
+    margin-right: 15px;
+}
+
+.contact-info {
+    flex: 1;
+}
+
+.contact-info p {
+    margin: 5px 0;
+}
+
+.employee, .client {
+    font-weight: bold;
+    color: #5E18EA;
+    font-size: 14px;
+}
+
+.employee{
+    text-align: right;
+}
+
+.message-preview {
+    color: #555;
+    font-size: small;
+}
+
+.chat {
+    width: 70%;
+    display: flex;
+    flex-direction: column;
+    background-color: #ffffff;
+    padding: 20px;
+    border-radius: 10px;
+}
+
+.chat h2 {
+    text-align: center;
+    color: #5917de;
+    margin: 0 0 20px;
+    padding: 15px 0;
+    border-bottom: 2px solid #5E18EA;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    font-size: 28px;
+    font-weight: bold;
+}
+
+.messages {
+    flex: 1;
+    padding: 20px;
+    overflow-y: auto;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    background-color: #f9f9f9;
+}
+
+.message {
+    margin-bottom: 20px;
+    padding: 10px;
+    border-radius: 5px;
+    transition: background-color 0.3s;
+}
+
+.message p {
+    margin: 5px 0;
+}
+
+.message.from {
+    background-color: #e6e6ff;
+    max-width: 100%;
+    width: max-content;
+}
+
+.message.to {
+    background-color: #e0f7fa;
+    max-width: 100%;
+    width: max-content;
+    align-self: flex-end;
+}
+
+.name {
+    font-weight: bold;
+    color: #1a004d;
+
+}
+
+
+.input-box {
+    display: flex;
+    padding: 15px;
+    border-top: 2px solid #5E18EA;
+  }
+
+  .input-box input {
+    flex: 20;
+    padding: 10px;
+    border: 1px solid #fdf6f6;
+    border-radius: 5px;
+    font-size: 16px;
+    transition: border 0.3s;
+  }
+
+  .input-box input:focus {
+    border-color: #5E18EA;
+    outline: none;
+  }
+
+  .input-box button {
+    background-color: #5917df;
+    color: #ffffff;
+    border: none;
+    padding: 10px 20px;
+    margin-left: 10px;
+    cursor: pointer;
+    border-radius: 5px;
+    font-size: 18px;
+    flex: 1;
+  }
+
+  .input-box button:hover{
+    background-color: #681efb;
+  }
+.active{
+    background-color: #e4cbff;
+}
+
